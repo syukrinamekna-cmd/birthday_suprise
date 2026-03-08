@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise, Sayang</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+html, body{
+  height:100%;
+  margin:0;
+}
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:lightpink;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  flex-direction:column;
+  overflow:hidden;
+  padding:20px;
+}
+
+/* Countdown */
+#countdown{
+  font-size:150px;
+  font-weight:bold;
+  color:white;
+  text-shadow:3px 3px 10px red;
+  margin:0;
+  font-family: 'Pacifico', cursive;
+  transition: all 0.5s ease;
+}
+
+/* Happy Birthday */
+#birthday{
+  display:none;
+  font-size:60px;
+  color:white;
+  text-shadow:2px 2px 10px red;
+  margin:20px 0;
+  font-family: 'Pacifico', cursive;
+  opacity:0;
+  transition: opacity 1s ease;
+}
+
+/* Surprise Button */
+#surpriseBtn{
+  display:none;
+  margin:20px auto;
+  padding:15px 30px;
+  font-size:20px;
+  background-color:#ffb6c1;
+  color:white;
+  border:2px solid #ff69b4;
+  border-radius:5px;
+  cursor:pointer;
+  opacity:0;
+  transition: opacity 1s ease, transform 0.3s ease;
+}
+#surpriseBtn:hover{
+  transform:scale(1.05);
+  background-color:#ff69b4;
+}
+
+/* Button Tengah untuk buka projek */
+#linkBtn{
+  display:none;
+  margin:20px auto;
+  padding:15px 30px;
+  font-size:20px;
+  background-color:#ff69b4;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  transition: transform 0.3s ease;
+}
+#linkBtn:hover{
+  transform:scale(1.05);
+}
+
+/* Cards Container */
+#cardsContainer{
+  display:none;
+  margin-top:30px;
+  opacity:0;
+  transition: opacity 0.5s ease;
+  perspective:1000px;
+}
+
+/* Card Pop Out Animation */
+.card-pop{
+  transform: scale(0);
+  animation: popOut 0.5s forwards;
+}
+@keyframes popOut{
+  0% { transform: scale(0); opacity:0; }
+  60% { transform: scale(1.2); opacity:1; }
+  100% { transform: scale(1); opacity:1; }
+}
+
+/* Cards pink pastel */
+.card{
+  background-color:#ffc0cb;
+  color:#4B3F72;
+  border-radius:15px;
+  border:3px solid #ff69b4;
+  text-align:center;
+  cursor:pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-img-top{
+  border-radius:10px;
+  max-height:200px;
+  object-fit:cover;
+}
+
+/* Hover & Click Animation */
+.card:hover{
+  transform: scale(1.07) rotate(-1deg);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  border-color:#ff1493;
+}
+.card-clicked {
+  transform: scale(1.12) rotate(1deg);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+  border-color:#ff69b4;
+}
+
+/* Floating hearts */
+.love{
+  position:absolute;
+  color:red;
+  font-size:30px;
+  animation:float 6s linear infinite;
+  opacity:0.6;
+}
+@keyframes float{
+  0%{ transform:translateY(100vh); }
+  100%{ transform:translateY(-10vh); }
+}
+.love1{ left:10%; animation-duration:6s;}
+.love2{ left:25%; animation-duration:8s;}
+.love3{ left:40%; animation-duration:7s;}
+.love4{ left:55%; animation-duration:5s;}
+.love5{ left:70%; animation-duration:9s;}
+.love6{ left:85%; animation-duration:6s;}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="love love1">❤️</div>
+<div class="love love2">❤️</div>
+<div class="love love3">❤️</div>
+<div class="love love4">❤️</div>
+<div class="love love5">❤️</div>
+<div class="love love6">❤️</div>
+
+<!-- Countdown -->
+<h1 id="countdown">3</h1>
+
+<!-- Happy Birthday -->
+<h1 id="birthday">Happy Birthday Sayang ❤️</h1>
+
+<!-- Surprise Button -->
+<button id="surpriseBtn" onclick="showCards()">Click for Surprise 🎉</button>
+
+<!-- Cards Container -->
+<div class="container" id="cardsContainer">
+  <div class="row justify-content-center g-4">
+    <div class="col-md-3 d-flex flex-column align-items-center">
+      <div class="card h-100" data-bs-toggle="modal" data-bs-target="#cakeModal">
+        <img src="bucin.jpg" class="card-img-top" alt="Cake">
+        <div class="card-body">
+          <h5 class="card-title">Forever & Always</h5>
+          <p class="card-text">Click to read 🎂</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 d-flex flex-column align-items-center">
+      <div class="card h-100" data-bs-toggle="modal" data-bs-target="#balloonModal">
+        <img src="bucin2.jpg" class="card-img-top" alt="Balloons">
+        <div class="card-body">
+          <h5 class="card-title">You are my everything.</h5>
+          <p class="card-text">Click to read 🎈</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 d-flex flex-column align-items-center">
+      <div class="card h-100" data-bs-toggle="modal" data-bs-target="#giftModal">
+        <img src="bucin3.jpg" class="card-img-top" alt="Gift">
+        <div class="card-body">
+          <h5 class="card-title">You & Me</h5>
+          <p class="card-text">Click to read 🎁</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Button Tengah untuk buka projek Youware -->
+<button id="linkBtn">Cubaa tekan sini, Sayang</button>
+
+<!-- Modals (Cake, Balloon, Gift) -->
+<div class="modal fade" id="cakeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">to my loml</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="max-height:400px; overflow-y:auto;">
+        <p>
+         My love, being with you makes every day brighter.
+Your laughter fills my heart, and your presence makes even ordinary moments magical.
+I can’t imagine life without you, and I am so grateful for every memory we’ve shared.
+On your special day, I hope all your dreams come true and that you feel as loved as you truly are.
+Happy Birthday, my darling ❤️
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="balloonModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Thankyou for being you, sayang</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="max-height:400px; overflow-y:auto;">
+        <p>
+          To the most amazing girl in my life,
+Thank you for being my constant support, my joy, and my safe place.
+Every little thing you do—your smile, your care, your kindness—means the world to me.
+Today is all about celebrating you and the happiness you bring to everyone around you.
+I love you more than words can express 💖
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="giftModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Smiles & Giggles</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="max-height:400px; overflow-y:auto;">
+        <p>
+          Hey beautiful!
+You make life so much fun, and I can’t stop smiling whenever I think of you.
+You’re my favorite person, my partner-in-crime, and the one who makes everything better.
+Today, I hope you get spoiled with love, laughter, and maybe a little cake too 😜🎂
+Always remember, I’m crazy about you and I love you tons!
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Countdown
+let time = 3;
+let timer = setInterval(function(){
+  time--;
+  document.getElementById("countdown").innerHTML = time;
+  if(time==0){
+    clearInterval(timer);
+    document.getElementById("countdown").style.display="none";
+    let birthday = document.getElementById("birthday");
+    birthday.style.display="block";
+    setTimeout(()=>{ birthday.style.opacity = 1; },100);
+    let btn = document.getElementById("surpriseBtn");
+    btn.style.display="block";
+    setTimeout(()=>{ btn.style.opacity = 1; },300);
+  }
+},1000);
+
+function showCards(){
+  let cardsContainer = document.getElementById("cardsContainer");
+  cardsContainer.style.display="block";
+  setTimeout(()=>{ cardsContainer.style.opacity = 1; },50);
+
+  let cards = cardsContainer.querySelectorAll('.card');
+  cards.forEach((card, index) => {
+    setTimeout(() => { card.classList.add('card-pop'); }, index * 150);
+  });
+
+  document.getElementById("surpriseBtn").style.display="none";
+
+  // Card click animation
+  cards.forEach(card => {
+    card.addEventListener('mousedown', ()=>{ card.classList.add('card-clicked'); });
+    card.addEventListener('mouseup', ()=>{ card.classList.remove('card-clicked'); });
+    card.addEventListener('mouseleave', ()=>{ card.classList.remove('card-clicked'); });
+  });
+
+  // Paparkan button tengah untuk buka projek Youware
+  let linkBtn = document.getElementById("linkBtn");
+  setTimeout(() => { linkBtn.style.display = "block"; }, 500);
+
+  // Klik button untuk buka projek di tab baru (tiada logo Youware)
+  linkBtn.addEventListener('click', () => {
+    window.open("https://3538o4vktu2-live.yw.app", "_blank");
+    linkBtn.style.display = "none"; // hide button selepas klik
+  });
+}
+</script>
+
+</body>
+</html>
